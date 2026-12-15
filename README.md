@@ -30,49 +30,54 @@
 ├── Documents/                       # Project documentation
 └── DeepFake_Detection/
     ├── README.md                    # Detailed technical documentation
-    ├── Dockerfile
-    ├── docker-compose.yml
-    ├── requirements.txt             # Research/training dependencies
-    ├── requirements-docker.txt      # Web runtime dependencies
+    ├── docker-compose.yml           # Runs backend (5000) and frontend (3000)
+    ├── backend/                     # Dedicated REST API backend
+    │   ├── app.py                   # Flask API with CORS and health checks
+    │   ├── requirements.txt         # Backend Python dependencies
+    │   ├── Dockerfile               # Production Dockerfile for Render/Railway/VPS
+    │   ├── render.yaml              # Render blueprint deployment config
+    │   └── README.md                # Backend deployment guide
+    ├── frontend/                    # Standalone static web frontend
+    │   ├── index.html               # Modern UI (zero-build, responsive)
+    │   ├── style.css                # Glassmorphic dark styling
+    │   ├── script.js                # Dynamic backend connection and inference UI
+    │   ├── config.js                # Backend API URL configuration
+    │   ├── vercel.json              # Vercel deployment config
+    │   ├── netlify.toml             # Netlify deployment config
+    │   └── README.md                # Frontend deployment guide (Vercel, Netlify, Pages)
     ├── src/                         # Inference and preprocessing code, selected model
-    ├── web/
-    │   ├── app.py                   # Flask routes and prediction API
-    │   ├── templates/index.html     # Website page
-    │   └── static/                  # CSS and JavaScript
+    ├── web/                         # Legacy monolithic Flask interface
     └── model-wise/                  # Model experiments and comparisons
 ```
 
-## Run locally using Docker (recommended)
+## Running locally
 
-Install and start Docker Desktop. From the repository root, run:
-
-```powershell
-cd DeepFake_Detection
-docker build -t deepfake-detection .
-docker run --rm --name deepfake-detection-runtime -p 5000:5000 deepfake-detection
-```
-
-Open **http://127.0.0.1:5000/** in your browser. Press `Ctrl+C` in the terminal to stop the foreground container.
-
-Alternatively, from `DeepFake_Detection/`:
-
+### Option 1: Docker Compose (Backend + Frontend)
+From `DeepFake_Detection/`:
 ```powershell
 docker compose up --build
 ```
+- Frontend: **http://127.0.0.1:3000/**
+- Backend API: **http://127.0.0.1:5000/**
 
-The selected model, `src/mediapipe_e08_best.keras`, is included in the repository and copied into the Docker image automatically. You do not need to download it separately for the included setup.
-
-## Run locally using Python
-
-Use a compatible Python 3.11 environment. From `DeepFake_Detection/`:
-
+### Option 2: Run Separately with Python
+In terminal 1 (Backend API):
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-docker.txt
-.\.venv\Scripts\python.exe -m web.app
+cd DeepFake_Detection
+..\.venv\Scripts\python.exe -m backend.app
 ```
+In terminal 2 (Frontend):
+```powershell
+cd DeepFake_Detection\frontend
+python -m http.server 3000
+```
+Open **http://127.0.0.1:3000/**.
 
-Open **http://127.0.0.1:5000/**. For training and research dependencies, see `DeepFake_Detection/requirements.txt` and the [technical README](DeepFake_Detection/README.md).
+## Hosting Separately (Cloud Deployment)
+
+- **Backend**: Deploy `DeepFake_Detection` to **Render** or **Railway** using `backend/Dockerfile`. See [Backend Deployment Guide](DeepFake_Detection/backend/README.md).
+- **Frontend**: Deploy `DeepFake_Detection/frontend` to **Vercel**, **Netlify**, or **GitHub Pages**. See [Frontend Deployment Guide](DeepFake_Detection/frontend/README.md).
+- Connect them: Simply point your frontend to the deployed backend URL using `config.js` or via the interactive "Backend Settings" button directly in the live navbar.
 
 ## How detection works
 

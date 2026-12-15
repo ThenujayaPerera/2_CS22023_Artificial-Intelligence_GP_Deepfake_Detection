@@ -1,0 +1,541 @@
+================================================================================
+DEEPGUARD AI — FINAL PRESENTATION SCRIPT
+Group 25 | Essentials of Artificial Intelligence
+Project: CNN-Based Human Face Deepfake Detection
+Presentation File: DeepGuard_Final_Presentation_Updated (1111).pptx
+================================================================================
+
+OVERVIEW & TIMING GUIDE:
+- Total Slides: 17 Slides
+- Target Presentation Time: 10 to 12 minutes (~40-50 seconds per slide)
+- Team Members & Sections:
+    * Presenter 1: S.S.T. Perera   (Slides 1 to 5  | Problem, Impact, Data & Journey)
+    * Presenter 2: K.D.S.T. Nethmi (Slides 6 to 10 | AI Concepts, Workflow, E8 CNN & Experiments)
+    * Presenter 3: S.P.K.T.C. Perera (Slides 11 to 15 | Model Selection, Threshold & Evaluation)
+    * Presenter 4: C.S. Gallage    (Slides 16 to 17 | Live Demonstration, Conclusion & Team Roles)
+  *(Note: If you are presenting solo, use the seamless transitions provided at each handoff).*
+
+================================================================================
+SLIDE 1 — TITLE SLIDE
+================================================================================
+Slide: 01 / 22 • Presenter 1: S.S.T. Perera
+Headline: DEEPGUARD AI — CNN-Based Human Face Deepfake Detection
+Duration: ~30 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Title slide displaying the project logo, title "DEEPGUARD AI", and Group 25 details.
+
+[SPOKEN SCRIPT]:
+"Good morning, respected lecturers, examiners, and colleagues. 
+
+Welcome to our final project presentation on DeepGuard AI: a deep-learning system for human face deepfake detection. 
+
+I am S.S.T. Perera, and together with my team members K.D.S.T. Nethmi, S.P.K.T.C. Perera, and C.S. Gallage, we have developed a computer vision and convolutional neural network pipeline designed to detect AI-generated facial manipulations. 
+
+Today, we will walk you through our problem motivation, our iterative model engineering, our test results across over 190,000 images, and a live demonstration of our working prototype."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Clear scope (facial deepfakes), technical methodology (CNN + MediaPipe), and full team introduction.
+================================================================================
+
+
+================================================================================
+SLIDE 2 — WHY THIS PROBLEM MATTERS
+================================================================================
+Slide: 02 / 22 • Presenter 1: S.S.T. Perera
+Headline: Why this problem matters
+Duration: ~50 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Three statistical columns: Worldwide losses ($3.7B), Sri Lankan context (12,650+ CERT complaints, CCID cases, PM impersonation video), and 4 Societal Impact pillars (Money, Dignity, Democracy, Trust).
+
+[SPOKEN SCRIPT]:
+"To understand why DeepGuard AI is critical, we must look at the real-world crisis of synthetic media. 
+
+Globally, deepfake-enabled financial fraud has surpassed 3.7 billion dollars since 2020, with 2.5 billion dollars occurring in 2025 alone. Alarmingly, 47% of these scams originate on common social media platforms, and over 1.2 million children had photos weaponized into non-consensual deepfakes in a single year.
+
+Looking closer at our local context in Sri Lanka:
+In 2025, Sri Lanka CERT recorded over 12,650 complaints related to fake accounts, financial scams, and harassment. The Cyber Crime Investigation Division reported that online harassment against women surged from 182 cases to 625. Just recently, 10 AI-generated deepfake videos impersonating the Prime Minister accumulated over 1.2 million viral views.
+
+This directly threatens four core pillars of society:
+First, Financial Security through fraudulent investment schemes; 
+Second, Personal Dignity through targeted harassment; 
+Third, Democratic Integrity via fabricated political speeches; 
+And fourth, Public Trust. 
+
+Crucially, human visual judgment on modern synthetic faces hovers near 50%—pure chance. Humans can no longer spot fakes with the naked eye. We need objective, pixel-level AI verification."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Rooted in authoritative, timely data (both global and Sri Lankan CERT/CCID), establishing strong societal and academic urgency.
+================================================================================
+
+
+================================================================================
+SLIDE 3 — CAN YOU SPOT THE FAKE? (INTERACTIVE HOOK)
+================================================================================
+Slide: 03 / 22 • Presenter 1: S.S.T. Perera
+Headline: Can you spot the fake?
+Duration: ~35 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Two photorealistic facial portraits: Image A and Image B. Prompt: "Which one is the deepfake?"
+
+[SPOKEN SCRIPT]:
+"Let us put this to the test right here. On screen, you see two portraits: Image A on the left and Image B on the right. One of these is a real human photograph, and the other is a 100% AI-generated face.
+
+Could I see a quick show of hands—who thinks Image A is the fake?
+...And who thinks Image B is the fake?
+
+[Pause 2 seconds, click to reveal]
+
+Image A is indeed the deepfake, while Image B is authentic. 
+
+Even under close examination, photorealistic generative models produce seamless skin textures and realistic lighting that easily fool human perception. That is precisely why DeepGuard AI was built—to analyze subtle frequency and convolution artifacts beneath the surface pixels."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Engages the panel actively and immediately proves the thesis that human eyes fail where computer vision is needed.
+================================================================================
+
+
+================================================================================
+SLIDE 4 — DATASET AND CLASS BALANCE
+================================================================================
+Slide: 04 / 22 • Presenter 1: S.S.T. Perera
+Headline: Dataset and class balance
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Table with 190,335 total images from Kaggle (manjilkarki/deepfake-and-real-images).
+Class mapping: Fake = 0, Real = 1.
+Splits: Train (140,002), Validation (39,428), Test (10,905).
+
+[SPOKEN SCRIPT]:
+"High-performing AI models require rigorous, balanced data. 
+
+For our research, we utilized the benchmark dataset from Kaggle comprising 190,335 high-resolution face images. 
+
+Our class encoding is strictly mapped as: Fake = 0 and Real = 1.
+
+A major strength of our pipeline is strict class balance across all splits:
+- Our Training split contains 140,002 images—exactly 70,001 Real and 70,001 Fake.
+- Our Validation split contains 39,428 images—roughly 19,700 per class.
+- And our strictly isolated held-out Test split contains 10,905 images.
+
+Because every split maintains a 50/50 balance, our models never suffer from class imbalance bias, and metrics like accuracy and F1 score reflect true, unskewed discriminative capability."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Demonstrates scientific validity—no class imbalance shortcuts, large sample size, and pure held-out testing.
+================================================================================
+
+
+================================================================================
+SLIDE 5 — DEVELOPMENT JOURNEY
+================================================================================
+Slide: 05 / 22 • Presenter 1: S.S.T. Perera
+Headline: Development journey
+Duration: ~40 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Chronological progression: Week 5 (Regression practice), Week 6 (Apple-vs-Tomato CNN), Week 7 (MediaPipe Face Detection), Final Phase (CNN Deepfake Experiments & Selection).
+
+[SPOKEN SCRIPT]:
+"Our project followed a structured, cumulative engineering path across the semester:
+
+- In Week 5, we began with foundational linear and polynomial regression, mastering gradient descent and evaluation metrics.
+- In Week 6, we stepped into deep learning with an Apple-versus-Tomato image classifier, establishing our core knowledge in convolution filters, pooling, and binary cross-entropy.
+- In Week 7, we focused on computer vision using Google MediaPipe for face detection and bounding-box normalization.
+- Finally, in our capstone phase, we combined these pillars to build DeepGuard AI—conducting 10 systematic CNN experiments from E1 to E10 to determine the optimal production architecture.
+
+I will now hand over to K.D.S.T. Nethmi to explain our AI architecture and experimental progression."
+
+*(If presenting solo, say: 'Now, let us examine the AI concepts, system pipeline, and network architecture.')*
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Connects coursework milestones directly into the capstone solution, demonstrating steady learning progression.
+================================================================================
+
+
+================================================================================
+SLIDE 6 — AI CONCEPTS AND APPROACH
+================================================================================
+Slide: 06 / 22 • Presenter 2: K.D.S.T. Nethmi
+Headline: AI concepts and approach
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Four numbered concepts: 1. Deep Learning, 2. Computer Vision, 3. Evaluation, 4. Planned extension (Fuzzy risk + rule-based advice).
+
+[SPOKEN SCRIPT]:
+"Thank you. I am K.D.S.T. Nethmi. 
+
+Our detection framework is built upon four foundational AI disciplines:
+
+First, Deep Learning: We employ Deep Convolutional Neural Networks to autonomously extract spatial and textural features—such as blending boundaries, color discrepancies, and frequency inconsistencies that generative models leave behind.
+
+Second, Computer Vision: Raw images cannot be fed directly to a classifier. We integrate an automated facial localization and alignment module using MediaPipe.
+
+Third, Rigorous Evaluation: In deepfake detection, high accuracy alone is insufficient. We evaluate ROC-AUC, Macro Precision, and class-specific Recall, optimizing our decision thresholds specifically to minimize dangerous False Reals.
+
+Fourth, as an architectural design extension, we planned a fuzzy risk and rule-based advisory layer to classify detection confidence into actionable risk bands for end users."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Covers theory, preprocessing, evaluation rigor, and future-proof design principles.
+================================================================================
+
+
+================================================================================
+SLIDE 7 — SYSTEM WORKFLOW
+================================================================================
+Slide: 07 / 22 • Presenter 2: K.D.S.T. Nethmi
+Headline: System workflow
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Flow diagram with 6 steps:
+1. Upload JPG/PNG -> 2. Validate + detect face -> 3. Crop, resize 128x128 -> 4. E8 CNN -> P(Real) -> 5. Threshold 0.40 -> 6. Result + warning.
+
+[SPOKEN SCRIPT]:
+"Here is the step-by-step inference pipeline implemented in DeepGuard AI:
+
+Step 1: The user uploads an image via our web interface.
+Step 2: The backend runs image integrity checks and executes MediaPipe face detection. If multiple faces appear, our preprocessing selects the most prominent face based on bounding box area and sharpness. If no human face is present, the pipeline immediately halts and informs the user—preventing hallucinated predictions.
+Step 3: The detected face is cropped with a proportional margin and normalized to 128 by 128 pixels.
+Step 4: The processed tensor is fed into our trained E8 CNN, which outputs P(Real)—the sigmoid probability of being an authentic face.
+Step 5: We apply our validation-tuned decision threshold of 0.40.
+Step 6: The system outputs the classification, fake probability percentage, confidence score, and clear advisory warnings."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: End-to-end industrial software engineering, with built-in guardrails against non-face inputs.
+================================================================================
+
+
+================================================================================
+SLIDE 8 — FINAL E8 ARCHITECTURE
+================================================================================
+Slide: 08 / 22 • Presenter 2: K.D.S.T. Nethmi
+Headline: Final E8 architecture
+Duration: ~50 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Architectural diagram: Input (128x128x3), Conv 32x2, Conv 64x2, Conv 128x2, Conv 256x2, Conv 256x1, Global Average Pooling (GAP), Dense 256, Dropout 0.4, Sigmoid output.
+
+[SPOKEN SCRIPT]:
+"Slide 8 illustrates the internal architecture of our winning model: Experiment 8.
+
+The input is a 128 by 128 by 3 RGB face crop. 
+Our feature extraction backbone consists of 5 modular convolutional blocks:
+- Block 1: Two 32-filter Conv layers.
+- Block 2: Two 64-filter Conv layers.
+- Block 3: Two 128-filter Conv layers.
+- Block 4: Two 256-filter Conv layers.
+- Block 5: One 256-filter Conv layer.
+
+Every single convolutional layer is paired with Batch Normalization and ReLU activation, followed by Max Pooling. This stabilizes internal covariate shift and accelerates gradient propagation.
+
+For the classifier head, instead of heavy Flatten layers which risk severe overfitting, we use Global Average Pooling. This feeds into a Dense layer of 256 units with a 0.4 Dropout rate, culminating in a single Sigmoid neuron. 
+
+This design achieves rich spatial feature representation while maintaining parameter efficiency."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Explains the architectural design choices (why GAP over Flatten, why BatchNorm after every conv, why Dropout 0.4).
+================================================================================
+
+
+================================================================================
+SLIDE 9 — EXPERIMENTS AND TRAINING COST
+================================================================================
+Slide: 09 / 22 • Presenter 2: K.D.S.T. Nethmi
+Headline: Experiments and training cost
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+5 ablation dimensions: Image resolution, Augmentation, BatchNorm/Dropout, Custom vs Transfer learning, L2 regularization.
+Training stats: ~545 s/epoch, ~4.6 h total on Colab T4 GPU, 96.99% training accuracy.
+
+[SPOKEN SCRIPT]:
+"We did not simply guess this architecture; we arrived at it through systematic ablation testing across five key dimensions:
+1. Input resolution: Comparing 224, 128, and 256 pixels.
+2. Data augmentation versus raw pixel integrity.
+3. Regularization combinations using Batch Normalization and Dropout.
+4. Custom deep architectures versus pre-trained Transfer Learning with EfficientNetB0.
+5. And stronger L2 kernel regularization.
+
+In terms of computational cost:
+Training was conducted on a Google Colab Nvidia Tesla T4 GPU. Each epoch took approximately 545 seconds—around 9 minutes. A full 30-epoch run required approximately 4.6 hours of compute. At epoch 17, our model was demonstrating steady convergence with over 96.9% training accuracy."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Demonstrates thorough empirical engineering and awareness of training compute/time tradeoffs.
+================================================================================
+
+
+================================================================================
+SLIDE 10 — EXPERIMENTAL ACCURACY COMPARISON
+================================================================================
+Slide: 10 / 22 • Presenter 2: K.D.S.T. Nethmi
+Headline: Experimental accuracy comparison
+Duration: ~50 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Comprehensive comparison table: E1 to E10.
+Key models: E1 (88.37%), E2 (84.33%), E3 (89.56%), E4 (82.86%), E8 (93.12%), E9 (79.34%), E10 (92.92%).
+
+[SPOKEN SCRIPT]:
+"Here on Slide 10 is the quantitative summary of our 10 experiments:
+
+- Our baseline E1 at 224 by 224 achieved 88.37% test accuracy.
+- In E2, heavy data augmentation surprisingly decreased accuracy to 84.33%, because synthetic face artifacts are minute pixel-level features that geometric transformations tended to distort.
+- In E3, reducing input size to 128 by 128 actually increased accuracy to 89.56% while dramatically speeding up inference.
+- E4 at 256 by 256 dropped to 82.86% due to spatial redundancy and parameter over-capacity.
+- In E9, we tested Transfer Learning with EfficientNetB0, which only reached 79.34%. ImageNet weights are optimized for macro object shapes (like cars and animals), not the micro-boundary artifacts of GAN faces.
+- Finally, our deeper custom CNN—Experiment 8—outperformed every single model, achieving 93.12% accuracy and 98.84% ROC-AUC.
+
+I now pass the floor to S.P.K.T.C. Perera to detail our model selection and threshold analysis."
+
+*(If presenting solo, say: 'Next, let us dive into why E8 was selected, how we calibrated the decision threshold, and its test evaluation.')*
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Gives deep technical justification for why custom CNN beats transfer learning and why 128x128 beat 224/256.
+================================================================================
+
+
+================================================================================
+SLIDE 11 — WHY E8 WAS SELECTED
+================================================================================
+Slide: 11 / 22 • Presenter 3: S.P.K.T.C. Perera
+Headline: Why E8 was selected
+Duration: ~40 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Card metrics for E8:
+- 128x128 deeper BatchNorm CNN
+- 93.12% Test Accuracy
+- 93.10% Macro F1
+- 98.84% ROC-AUC
+- 0.40 Validation-selected threshold
+
+[SPOKEN SCRIPT]:
+"Thank you. I am S.P.K.T.C. Perera.
+
+When selecting the production model for DeepGuard AI, we evaluated four gold-standard statistical criteria:
+First, a Test Accuracy of 93.12% across 10,905 unseen images.
+Second, a Macro F1 score of 93.10%, confirming that both Real and Fake classes are predicted with equal precision and recall.
+Third, an outstanding ROC-AUC of 98.84%, demonstrating near-perfect class separation across all operating thresholds.
+And fourth, an empirically calibrated operating threshold of 0.40.
+
+E8 struck the perfect balance between high discriminative power, compact model size, and real-time inference speed."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Clear, multi-metric justification proving E8 is scientifically superior.
+================================================================================
+
+
+================================================================================
+SLIDE 12 — THRESHOLD SELECTION
+================================================================================
+Slide: 12 / 22 • Presenter 3: S.P.K.T.C. Perera
+Headline: Threshold selection
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Formula: P(Real) < 0.40 -> Fake | P(Real) >= 0.40 -> Real.
+Validation accuracy at 0.40: 98.05%.
+Callout: Chosen BEFORE test evaluation to prevent test snooping / data leakage.
+
+[SPOKEN SCRIPT]:
+"A common mistake in machine learning is sticking to the default 0.50 threshold without domain calibration. 
+
+In our model, the output is P(Real). 
+- If P(Real) is below 0.40, the image is classified as Fake.
+- If P(Real) is 0.40 or above, it is classified as Real.
+
+Why 0.40? 
+When sweeping threshold values on our validation set, 0.40 yielded the peak validation accuracy of 98.05%. More importantly, shifting the threshold to 0.40 requires stronger evidence to declare an image authentic, actively prioritizing the detection of deceptive deepfakes.
+
+Crucially, from an academic integrity standpoint, this threshold was locked strictly on the validation set BEFORE evaluating the test set. There was zero data leakage or test set overfitting."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Demonstrates strict machine learning rigor—preventing data snooping and optimizing for security risk.
+================================================================================
+
+
+================================================================================
+SLIDE 13 — E8 HELD-OUT TEST EVALUATION
+================================================================================
+Slide: 13 / 22 • Presenter 3: S.P.K.T.C. Perera
+Headline: E8 held-out test evaluation
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Evaluation metrics on 10,905 unseen images:
+- Macro Precision: 93.47%
+- Macro Recall: 93.09%
+- Fake Recall: 97.49%
+- Real Recall: 88.69%
+
+[SPOKEN SCRIPT]:
+"Now let us inspect how E8 performs in the real world on 10,905 unseen test images:
+
+- Macro Precision reached 93.47%, and Macro Recall reached 93.09%.
+- But the most critical metric for our application is Fake Recall: 97.49%. 
+This means that out of every 100 deepfakes encountered, DeepGuard AI successfully identifies more than 97 of them.
+- Real Recall stands at 88.69%. 
+
+In cybersecurity and fraud prevention, missing a malicious deepfake is vastly more harmful than asking a user to double-check an authentic photo. Our metric distribution matches this operational reality."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Connects metrics directly to real-world risk management (prioritizing high Fake Recall).
+================================================================================
+
+
+================================================================================
+SLIDE 14 — CONFUSION MATRIX — E8
+================================================================================
+Slide: 14 / 22 • Presenter 3: S.P.K.T.C. Perera
+Headline: Confusion matrix — E8
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+2x2 Confusion Matrix:
+- Predicted Fake / Actual Fake: 5,354 (True Negatives)
+- Predicted Real / Actual Fake: 138 (False Positives / Missed Fakes)
+- Predicted Fake / Actual Real: 612 (False Negatives / False Alarms)
+- Predicted Real / Actual Real: 4,801 (True Positives)
+
+[SPOKEN SCRIPT]:
+"The confusion matrix on Slide 14 provides the exact counts behind our test evaluation:
+
+Out of 5,492 actual deepfake images, the model correctly caught 5,354. It missed only 138—representing a tiny false negative rate of just 2.5%. 
+
+Out of 5,413 actual real images, it correctly classified 4,801 as authentic, while 612 were flagged as suspicious. 
+
+This confirms that the model is highly vigilant against synthetic faces, fulfilling our primary security objective."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Concrete numbers, showing full transparency on errors and explaining the operational trade-off.
+================================================================================
+
+
+================================================================================
+SLIDE 15 — E8 COMPARED WITH E10
+================================================================================
+Slide: 15 / 22 • Presenter 3: S.P.K.T.C. Perera
+Headline: E8 compared with E10
+Duration: ~45 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Comparative table: E8 vs E10 (Dropout 0.5 + L2 regularization).
+- Accuracy: 93.12% vs 92.92%
+- Macro F1: 93.10% vs 92.91%
+- ROC-AUC: 98.84% vs 98.41%
+- Fake Recall: 97.49% vs 96.36%
+- Real Recall: 88.69% vs 89.43%
+
+[SPOKEN SCRIPT]:
+"To test whether stronger regularization could push performance even further, we created Experiment 10, adding L2 weight regularization and increasing dropout to 0.5.
+
+As shown in the comparison table:
+While E10 slightly improved Real recall from 88.69% to 89.43%, it suffered a drop in our primary metric—Fake recall dropped from 97.49% down to 96.36%. Overall test accuracy dropped to 92.92%, and ROC-AUC declined from 98.84% to 98.41%.
+
+Because E8 provided superior overall discrimination and caught more fakes, we retained E8 as our final production model, keeping E10 as an informative regularization benchmark.
+
+I will now hand over to C.S. Gallage for the live demonstration and conclusion."
+
+*(If presenting solo, say: 'Now, let us move to the live system demonstration and conclusion.')*
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Proves critical thinking—more regularization is not always better; every design decision was backed by hard data.
+================================================================================
+
+
+================================================================================
+SLIDE 16 — DEMONSTRATION
+================================================================================
+Slide: 16 / 22 • Presenter 4: C.S. Gallage
+Headline: Demonstration
+Duration: ~70 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Live Web Application / Browser window (DeepGuard AI interface running locally or deployed).
+
+[SPOKEN SCRIPT]:
+"Thank you. I am C.S. Gallage, and I will now demonstrate the DeepGuard AI system in action.
+
+[Action 1 — Show the Interface]:
+Here is our responsive web application. The frontend is built with vanilla HTML, modern CSS, and JavaScript, communicating asynchronously with our Flask REST API.
+
+[Action 2 — Upload an Authentic Face]:
+First, I will upload an authentic portrait photo. Notice what happens in real time:
+MediaPipe detects the face, crops the bounding box, resizes it to 128 by 128, and passes the tensor to our E8 model.
+Within milliseconds, the system displays: Classification: REAL, with high confidence and a low fake probability.
+
+[Action 3 — Upload a Deepfake Face]:
+Next, let us upload an AI-generated portrait generated by a GAN.
+Immediately, the pipeline processes the image and flags it: Classification: FAKE, displaying the exact calculated fake probability.
+
+[Action 4 — Demonstrate Guardrails / No-Face Handling]:
+Finally, let us test our system guardrails. What happens if someone uploads a landscape, an animal, or an object with no human face?
+I upload this non-face image. Rather than guessing blindly or producing a false hallucination, MediaPipe reports that no suitable face was found, and the system prompts the user with a clear rejection message.
+
+This demonstrates robust error handling, low latency, and intuitive user feedback."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Proves the system actually runs, is fast, handles errors gracefully, and is not just a Jupyter notebook.
+================================================================================
+
+
+================================================================================
+SLIDE 17 — CONCLUSION & FOUR-MEMBER CONTRIBUTION
+================================================================================
+Slide: 17 / 22 • Presenter 4: C.S. Gallage
+Headline: Conclusion & Four-member contribution
+Duration: ~60 seconds
+
+[WHAT TO SHOW ON SCREEN]:
+Summary bullets: E8 Custom CNN, 93.12% Test Accuracy, Decision-support prototype.
+Team contributions:
+1. S.S.T. Perera: Research, dataset & coordination
+2. K.D.S.T. Nethmi: CNN experiments & evaluation
+3. S.P.K.T.C. Perera: Risk reasoning design & results analysis
+4. C.S. Gallage: CV prototype, application & integration
+
+[SPOKEN SCRIPT]:
+"In conclusion:
+DeepGuard AI successfully delivers an end-to-end, lightweight deepfake detection system. Our custom deeper CNN, E8, achieved 93.12% test accuracy on 10,905 test images, with a 97.49% recall rate on synthetic faces.
+
+We emphasize that DeepGuard AI is designed as an assistive decision-support tool—empowering journalists, digital platforms, and citizens with objective data, rather than claiming infallible forensic proof.
+
+This project was a true collaborative effort across four members:
+- S.S.T. Perera led our background research, dataset curation, and project coordination.
+- K.D.S.T. Nethmi spearheaded the deep learning CNN experiments, ablation studies, and training pipeline.
+- S.P.K.T.C. Perera directed the threshold calibration, risk reasoning framework, and statistical evaluation.
+- And I, C.S. Gallage, developed the computer vision MediaPipe pipeline, Flask backend API, and frontend integration.
+
+Thank you very much for your time and attention. We now welcome any questions from the panel."
+
+--------------------------------------------------------------------------------
+Key Takeaway for Judges: Professional conclusion, ethical AI framing (decision support), clear division of individual contributions, and ready for Q&A.
+================================================================================
+
+
+================================================================================
+BONUS: ANTICIPATED EXAMINER QUESTIONS & QUICK ANSWERS (CHEAT SHEET)
+================================================================================
+
+Q1: Why did you build a custom CNN instead of using a large pre-trained model like ResNet or EfficientNet?
+A1: "We actually tested EfficientNetB0 in Experiment 9, and it only achieved 79.34% accuracy. Pre-trained ImageNet models are trained on macroscopic visual objects (dogs, cars, textures). Generative deepfakes, however, are identified by microscopic pixel artifacts and blending boundaries. Our custom E8 CNN was trained from scratch specifically on facial manipulation patterns, achieving 93.12% with much lower computational overhead."
+
+Q2: Why did you choose 128x128 resolution instead of 256x256?
+A2: "In Experiment 4, we trained at 256x256, but accuracy dropped to 82.86% due to spatial redundancy and overfitting on higher parameter counts. 128x128 captured the essential boundary and frequency artifacts while reducing training time per epoch from over 20 minutes down to ~9 minutes on a T4 GPU."
+
+Q3: Why is your decision threshold 0.40 instead of 0.50?
+A3: "Our model outputs P(Real). At threshold 0.40, any face with less than 40% probability of being real is classified as Fake. We calibrated this on the validation set, where it achieved peak accuracy of 98.05% and raised Fake Recall to 97.49%. In deepfake defense, false negatives (missing a fake) are far more dangerous than false positives."
+
+Q4: What happens if an image has multiple faces?
+A4: "Our MediaPipe preprocessing pipeline detects all face bounding boxes, calculates their area and image sharpness, and automatically selects the primary, clearest face for inference."
+
+Q5: Is this system ready for legal or courtroom forensics?
+A5: "No. As we stated in our conclusion, DeepGuard AI is an assistive decision-support tool. It provides confidence scores and probability indicators to help human moderators, journalists, and users assess risk, but should be combined with metadata and origin verification for legal determinations."
+
+================================================================================
+END OF SCRIPT — GOOD LUCK WITH YOUR PRESENTATION!
+================================================================================

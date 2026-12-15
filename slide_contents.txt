@@ -1,0 +1,295 @@
+=== SLIDE 1 ===
+01 / 22   •   Presenter 1: S.S.T. Perera
+DEEPGUARD AI
+CNN-Based Human Face Deepfake Detection
+Group 25  |  Essentials of Artificial Intelligence  |  Final presentation
+
+
+=== SLIDE 2 ===
+Why this problem matters
+02 / 22   •   Presenter 1: S.S.T. Perera
+1
+Worldwide
+$3.7B
+recorded deepfake fraud losses since 2020, $2.5B of it in 2025
+1.2M
+children had photos turned into sexual deepfakes in one year
+47%
+of recorded deepfake fraud losses began on social media
+2
+Sri Lanka
+12,650+
+complaints to Sri Lanka CERT in 2025: fake accounts, scams, abuse
+182 → 625
+online sexual-harassment cases against women, 2021 to 2024 (CCID)
+1.2M+
+views on 10 AI videos faking the Prime Minister’s words (2026)
+No official deepfake-only victim count exists yet; these are the closest published figures.
+3
+Effects on society
+Money
+Fake investment videos of leaders drain savings
+Dignity
+Fake sexual images shame women and children
+Democracy
+Fake leader videos spread lies and erode trust
+Trust
+Humans guess near chance, so eyes alone fail
+Spotting fakes by eye is no longer reliable, so DeepGuard supports human verification.
+Sources: Surfshark (Jul 2026) • UNICEF, ECPAT, INTERPOL, 11 countries (Feb 2026) • Sri Lanka CERT (Jan 2026) • CCID via Daily FT • S. Hattotuwa report (2026) • Veriff (2026)
+
+
+=== SLIDE 3 ===
+Can you spot the fake?
+03 / 22   •   Presenter 1: S.S.T. Perera
+One of these faces is real and one is AI-generated. Which is which?
+Image A
+FAKE
+Image B
+REAL
+YOUR TURN
+Which one is the deepfake?
+Vote A or B by show of hands.
+Hard to tell by eye, which is why DeepGuard checks the pixels.
+style.visibility
+style.visibility
+style.visibility
+
+
+=== SLIDE 4 ===
+Dataset and class balance
+05 / 22   •   Presenter 1: S.S.T. Perera
+190,335
+images  •  Kaggle: manjilkarki/deepfake-and-real-images
+Fake = 0   |   Real = 1
+Near-balanced classes across every split
+Split
+Real
+Fake
+Total
+Train
+70,001
+70,001
+140,002
+Validation
+19,787
+19,641
+39,428
+Test
+5,413
+5,492
+10,905
+
+
+=== SLIDE 5 ===
+Development journey
+06 / 22   •   Presenter 1: S.S.T. Perera
+1
+Week 5
+Study-hours → marks regression practice
+2
+Week 6
+Apple-versus-tomato deep-learning classifier
+3
+Week 7
+MediaPipe human-face detection
+4
+Final phase
+CNN experiments and model selection
+Practice models are NOT deployed deepfake features
+
+
+=== SLIDE 6 ===
+AI concepts and approach
+07 / 22   •   Presenter 2: K.D.S.T. Nethmi
+1
+Deep learning
+A CNN learns visual patterns from pixels
+2
+Computer vision
+Face detection and preprocessing
+3
+Evaluation
+Thresholds, precision, recall and AUC
+4
+Planned extension
+Fuzzy risk + rule-based advice: designed, not verified as integrated
+
+
+=== SLIDE 7 ===
+System workflow
+08 / 22   •   Presenter 2: K.D.S.T. Nethmi
+1
+Upload JPG/PNG
+›
+2
+Validate + detect face
+›
+3
+Crop, resize 128×128
+›
+4
+E8 CNN → P(Real)
+›
+5
+Threshold 0.40
+›
+6
+Result + warning
+Face detection: MediaPipe prototype
+
+
+=== SLIDE 8 ===
+Final E8 architecture
+09 / 22   •   Presenter 2: K.D.S.T. Nethmi
+128×128×3
+Input
+32
+Conv ×2
+64
+Conv ×2
+128
+Conv ×2
+256
+Conv ×2
+256
+Conv ×1
+256
+GAP → Dense
+Sigmoid
+Dropout 0.4
+BatchNorm + ReLU in every conv block, max pooling after each block
+
+
+=== SLIDE 9 ===
+Experiments and training cost
+10 / 22   •   Presenter 2: K.D.S.T. Nethmi
+1
+Image size: 224, 128 and 256 px
+2
+Data augmentation and longer training
+3
+Batch normalization and dropout
+4
+Deeper custom CNN vs EfficientNetB0
+5
+Stronger L2 regularization
+≈ 545 s per epoch
+2 h 33 m at epoch 17/30  →  ≈ 4.6 h for 30 epochs on a Colab T4
+Training accuracy at epoch 17: 96.99%  (log lines are training metrics)
+
+
+=== SLIDE 10 ===
+Experimental accuracy comparison
+11 / 22   •   Presenter 2: K.D.S.T. Nethmi
+
+
+=== SLIDE 11 ===
+Why E8 was selected
+12 / 22   •   Presenter 3: S.P.K.T.C. Perera
+128×128 deeper BatchNorm CNN
+93.12%
+Test accuracy
+93.10%
+Macro F1
+98.84%
+ROC-AUC
+0.40
+Validation-selected threshold
+
+
+=== SLIDE 12 ===
+Threshold selection
+13 / 22   •   Presenter 3: S.P.K.T.C. Perera
+P(Real) < 0.40 → Fake
+P(Real) ≥ 0.40 → Real
+Validation accuracy at 0.40: 98.05%
+Chosen BEFORE test evaluation, so the threshold is not tuned to test labels.
+
+
+=== SLIDE 13 ===
+E8 held-out test evaluation
+14 / 22   •   Presenter 3: S.P.K.T.C. Perera
+10,905 unseen test images
+93.47%
+Macro precision
+93.09%
+Macro recall
+97.49%
+Fake recall
+88.69%
+Real recall
+
+
+=== SLIDE 14 ===
+Confusion matrix — E8
+15 / 22   •   Presenter 3: S.P.K.T.C. Perera
+Predicted
+Fake
+Real
+Actual
+Fake
+5,354
+138
+Real
+612
+4,801
+138 fake images labeled real
+612 real images labeled fake
+
+
+=== SLIDE 15 ===
+E8 compared with E10
+16 / 22   •   Presenter 3: S.P.K.T.C. Perera
+Metric
+E8
+E10 (dropout 0.5 + L2)
+Accuracy
+93.12%
+92.92%
+Macro F1
+93.10%
+92.91%
+ROC-AUC
+98.84%
+98.41%
+Fake recall
+97.49%
+96.36%
+Real recall
+88.69%
+89.43%
+E10 gained Real recall but lost overall → E8 retained
+
+
+=== SLIDE 16 ===
+Demonstration
+19 / 22   •   Presenter 4: C.S. Gallage
+
+
+=== SLIDE 17 ===
+Conclusion  &
+Four-member contribution
+22 / 22   •   Presenter 4: C.S. Gallage
+E8
+Selected custom deeper CNN
+93.12%
+Test accuracy on 10,905 images
+Prototype
+Decision-support, not forensic proof
+Thank you — questions?
+1
+S.S.T. Perera
+Research, dataset and coordination
+2
+K.D.S.T. Nethmi
+CNN experiments and evaluation
+3
+S.P.K.T.C. Perera
+Risk reasoning design and results analysis
+4
+C.S.
+Gallage
+CV prototype, application and integration
+
+
